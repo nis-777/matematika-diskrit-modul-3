@@ -1,39 +1,36 @@
 import networkx as nx
 import matplotlib.pyplot as plt
 
-# Membuat graf berbobot
-g = nx.Graph()
+G = nx.Graph()
 
-# Bobot jarak dalam kilometer (total Kos -> Minimarket -> Kampus = 5)
-g.add_weighted_edges_from([
-    ("Kos", "Minimarket", 2),
-    ("Minimarket", "Kampus", 3),
-    ("Kos", "Pom Bensin", 4),
-    ("Pom Bensin", "Kampus", 4)
-])
+# Tambahkan edge dengan bobot sesuai studi kasus
+G.add_edge("Kos", "Minimarket", weight=2)
+G.add_edge("Minimarket", "Kampus", weight=3)
+G.add_edge("Kampus", "Pom Bensin", weight=4)
+G.add_edge("Kos", "Pom Bensin", weight=5)
 
-pos = {
-    "Kos": (0, 1),
-    "Minimarket": (1, 2),
-    "Pom Bensin": (1, 0),
-    "Kampus": (2, 1)
-}
+pos = nx.spring_layout(G, seed=42)
 
+# 2. Graf Berbobot
 nx.draw(
-    g, pos,
+    G,
+    pos,
     with_labels=True,
     node_color="lightblue",
-    node_size=1800,
-    font_size=10,
-    font_weight="bold",
-    edge_color="gray",
-    width=2
+    node_size=1500,
+    font_size=10
 )
 
-# Menampilkan bobot pada setiap sisi
-labels = nx.get_edge_attributes(g, "weight")
-nx.draw_networkx_edge_labels(g, pos, edge_labels=labels)
+# Mengambil bobot edge
+labels = nx.get_edge_attributes(G, "weight")
 
-plt.title("Graf Berbobot: Jarak Antar Lokasi (km)")
+# Menampilkan bobot edge
+nx.draw_networkx_edge_labels(
+    G,
+    pos,
+    edge_labels=labels
+)
+
+plt.title("Graf Berbobot - Studi Kasus")
 plt.axis("off")
 plt.show()
