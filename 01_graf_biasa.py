@@ -1,33 +1,24 @@
 import networkx as nx
 import matplotlib.pyplot as plt
 
-g = nx.Graph()
-g.add_nodes_from(["Kos", "Minimarket", "Kampus", "Pom Bensin"])
-g.add_edges_from([
-    ("Kos", "Minimarket"),
-    ("Minimarket", "Kampus"),
-    ("Kos", "Pom Bensin"),
-    ("Pom Bensin", "Kampus")
-])
+G = nx.Graph()
 
-pos = {
-    "Kos": (0, 1),
-    "Minimarket": (1, 2),
-    "Pom Bensin": (1, 0),
-    "Kampus": (2, 1)
-}
+# Tambahkan edge sesuai studi kasus
+G.add_edge("Kos", "Minimarket", weight=2)
+G.add_edge("Minimarket", "Kampus", weight=3)
+G.add_edge("Kampus", "Pom Bensin", weight=4)
+G.add_edge("Kos", "Pom Bensin", weight=5)
 
+# 1. Graf Tak Berbobot (Visualisasi Dasar)
+pos = nx.spring_layout(G, seed=42)
 nx.draw(
-    g, pos,
+    G,
+    pos,
     with_labels=True,
     node_color="lightblue",
-    node_size=1800,
-    font_size=10,
-    font_weight="bold",
-    edge_color="gray",
-    width=2
+    node_size=1500,
+    font_size=10
 )
-
-plt.title("Graf Biasa: Kos, Minimarket, Kampus, dan Pom Bensin")
+plt.title("Graf Tak Berbobot - Studi Kasus")
 plt.axis("off")
 plt.show()
